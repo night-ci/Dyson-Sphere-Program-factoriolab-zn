@@ -32,6 +32,30 @@ npm run build
 
 构建产物位于 `dist/factoriolab/browser/`。
 
+## 部署到 GitHub Pages
+
+仓库已包含 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)，推送到 `main` 后会自动构建并发布到 GitHub Pages。
+
+首次使用需要在 GitHub 上开启 Pages：
+
+1. 打开仓库的 **Settings → Pages**
+2. **Build and deployment → Source** 选择 **GitHub Actions**
+3. 推送到 `main`，或在 **Actions** 页面手动运行 **Deploy to GitHub Pages**
+
+部署成功后访问地址为：
+
+```
+https://<你的GitHub用户名>.github.io/<仓库名>/
+```
+
+例如本仓库对应：
+
+```
+https://night-ci.github.io/Dyson-Sphere-Program-factoriolab-zn/
+```
+
+工作流会自动使用仓库名作为子路径（`--base-href`），因此即使仓库改名也能正常工作；页面路由已通过 `404.html` 回退支持直接访问 `/dsp` 等子路径。
+
 ## 数据与汉化来源
 
 - 物品 / 科技的基础中文名称来自游戏内置简体中文本地化文本与 [戴森球计划 BWIKI](https://wiki.biligame.com/dsp/)

@@ -13,9 +13,7 @@ export interface Datasets {
 
 export const datasets: Datasets = {
   // This fork only ships the Dyson Sphere Program calculator.
-  mods: [
-    { id: 'dsp', name: '戴森球计划', game: 'dyson-sphere-program' },
-  ],
+  mods: [{ id: 'dsp', name: '戴森球计划', game: 'dyson-sphere-program' }],
   modHashV0: [
     '1.1',
     '1.0',

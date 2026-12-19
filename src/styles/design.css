@@ -339,7 +339,11 @@ lab-tabs a[role='tab']:hover {
 .orbit-b {
   inset: -8% -42%;
   transform: rotate(18deg) scaleY(0.36);
-  border-color: color-mix(in oklab, var(--color-complement-300) 28%, transparent);
+  border-color: color-mix(
+    in oklab,
+    var(--color-complement-300) 28%,
+    transparent
+  );
 }
 
 @keyframes dsp-float {
@@ -426,14 +430,14 @@ lab-tabs a[role='tab']:hover {
 .landing-card {
   position: relative;
   padding: clamp(1.25rem, 3vw, 1.9rem);
-  border: 1px solid color-mix(in oklab, var(--color-brand-400) 26%, var(--color-gray-700));
+  border: 1px solid
+    color-mix(in oklab, var(--color-brand-400) 26%, var(--color-gray-700));
   border-radius: 1.55rem;
-  background:
-    linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--color-gray-900) 86%, transparent),
-      color-mix(in oklab, var(--color-ground-950) 80%, transparent)
-    );
+  background: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--color-gray-900) 86%, transparent),
+    color-mix(in oklab, var(--color-ground-950) 80%, transparent)
+  );
   box-shadow:
     0 36px 90px -34px rgb(0 0 0 / 82%),
     inset 0 1px 0 rgb(255 255 255 / 7%);
@@ -575,7 +579,8 @@ lab-tabs a[role='tab']:hover {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.6rem;
-  border-top: 1px solid color-mix(in oklab, var(--color-gray-600) 60%, transparent);
+  border-top: 1px solid
+    color-mix(in oklab, var(--color-gray-600) 60%, transparent);
 }
 
 .landing-skip {

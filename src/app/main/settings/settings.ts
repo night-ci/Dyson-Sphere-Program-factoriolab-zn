@@ -67,7 +67,7 @@ import { RecipeProductivityDialog } from './recipe-productivity-dialog/recipe-pr
 import { TechnologiesDialog } from './technologies-dialog/technologies-dialog';
 
 const host = cva(
-  'top-0 left-0 w-xs fixed z-6 glass-panel flex h-full scrollbar-thin flex-col overflow-y-auto border-r border-gray-700/70 transition-transform',
+  'top-0 left-0 w-xs glass-panel fixed z-6 flex h-full scrollbar-thin flex-col overflow-y-auto border-r border-gray-700/70 transition-transform',
   {
     variants: {
       open: { false: '-translate-x-full' },

@@ -56,7 +56,7 @@ import { BackgroundLightness } from './background-lightness/background-lightness
 import { Hue } from './hue/hue';
 
 const host = cva(
-  'top-0 right-0 w-xs fixed z-6 glass-panel flex h-full scrollbar-thin flex-col overflow-y-auto border-l border-gray-700/70 transition-transform',
+  'top-0 right-0 w-xs glass-panel fixed z-6 flex h-full scrollbar-thin flex-col overflow-y-auto border-l border-gray-700/70 transition-transform',
   {
     variants: {
       open: { false: 'translate-x-full' },
