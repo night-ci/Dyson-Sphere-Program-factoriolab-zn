@@ -45,12 +45,4 @@ describe('Header', () => {
       expect(component.settingsOpen()).toBeFalse();
     });
   });
-
-  describe('setGame', () => {
-    it('should map a game to its default mod id', () => {
-      spyOn(component['router'], 'navigate');
-      component.setGame('factorio');
-      expect(component['router'].navigate).toHaveBeenCalledWith(['spa']);
-    });
-  });
 });

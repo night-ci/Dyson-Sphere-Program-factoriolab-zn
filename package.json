@@ -1,6 +1,6 @@
 {
   "name": "factoriolab",
-  "description": "Angular-based calculator for the game Factorio",
+  "description": "戴森球计划量化计算器（基于 FactorioLab 改造的简体中文版）",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -9,9 +9,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/factoriolab/factoriolab.git"
+    "url": "git+https://github.com/night-ci/Dyson-Sphere-Program-factoriolab-zn.git"
   },
-  "homepage": "https://factoriolab.github.io",
+  "homepage": "https://github.com/night-ci/Dyson-Sphere-Program-factoriolab-zn",
   "license": "MIT",
   "scripts": {
     "ng": "ng",

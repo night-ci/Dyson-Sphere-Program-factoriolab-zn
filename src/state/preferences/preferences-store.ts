@@ -43,6 +43,9 @@ export class PreferencesStore extends Store<PreferencesState> {
       }
     }
 
+    // This fork is a Simplified Chinese edition: always use the Chinese locale.
+    this.update((state) => ({ ...state, language: 'zh' }));
+
     effect(() => {
       storeValue('preferences', JSON.stringify(this.state()));
     });

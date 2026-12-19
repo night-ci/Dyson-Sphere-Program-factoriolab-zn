@@ -9,6 +9,6 @@ export class Release {
   readonly version = computed(() => {
     const config = this.config.value();
     if (config == null) return '';
-    return `FactorioLab ${config.version || '(dev)'}`;
+    return `戴森球计划量化计算器 ${config.version || '开发版'}`;
   });
 }

@@ -1,4 +1,4 @@
-<div class="gap-2 md:w-auto flex w-full justify-between">
+<div class="header-leading gap-2 flex items-center">
   @if (settingsXlHidden()) {
     <button
       type="button"
@@ -24,35 +24,47 @@
     [attr.aria-label]="'settings.header' | translate"
     (click)="toggleSettings()"
   ></button>
-  <div class="flex gap-px">
-    <a
-      [routerLink]="['/', settingsStore.modId()]"
-      labButton
-      [text]="gameInfo().label"
-      iconType="system"
-      [icon]="game()"
-      rounded="start"
-      size="large"
-      [border]="false"
-      labTooltip="header.resetTooltip"
-    ></a>
-    <lab-select
-      #gameSelect
-      class="w-11 shrink-0"
-      [attr.aria-label]="'header.selectGame' | translate"
-      rounded="end"
-      [iconOnly]="true"
-      [border]="false"
-      [options]="gameOptions()"
-      (valueChange)="setGame($event)"
-    >
-      <fa-icon
-        class="absolute text-gray-400 transition-transform"
-        [class.-scale-y-100]="gameSelect.opened()"
-        [icon]="faChevronDown"
-      ></fa-icon>
-    </lab-select>
-  </div>
+  <a
+    routerLink="/dsp"
+    class="header-brand"
+    labTooltip="header.resetTooltip"
+    [attr.aria-label]="'header.resetTooltip' | translate"
+  >
+    <span class="header-brand-mark">
+      <lab-icon type="system" value="dyson-sphere-program"></lab-icon>
+    </span>
+    <span class="header-brand-text">
+      <strong>戴森球计划</strong>
+      <small>量化计算器</small>
+    </span>
+  </a>
+</div>
+<div class="header-actions sm:gap-2 flex items-center">
+  @for (link of headerLinks; track link.text) {
+    @if (link.href.startsWith('http')) {
+      <a
+        [href]="link.href"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="header-link"
+        labButton
+        [text]="link.text"
+        [faIcon]="link.icon"
+        size="small"
+        [border]="false"
+      ></a>
+    } @else {
+      <a
+        [routerLink]="link.href"
+        class="header-link"
+        labButton
+        [text]="link.text"
+        [faIcon]="link.icon"
+        size="small"
+        [border]="false"
+      ></a>
+    }
+  }
   <button
     type="button"
     class="md:hidden"
@@ -64,32 +76,6 @@
     [attr.aria-label]="'preferences.header' | translate"
     (click)="togglePreferences()"
   ></button>
-</div>
-<div class="sm:gap-2 md:w-auto flex w-full items-center">
-  @for (link of headerLinks; track link.text) {
-    @if (link.href.startsWith('http')) {
-      <a
-        [href]="link.href"
-        target="_blank"
-        class="md:grow-0 grow"
-        labButton
-        [text]="link.text"
-        [faIcon]="link.icon"
-        size="small"
-        [border]="false"
-      ></a>
-    } @else {
-      <a
-        [routerLink]="link.href"
-        class="md:grow-0 grow"
-        labButton
-        [text]="link.text"
-        [faIcon]="link.icon"
-        size="small"
-        [border]="false"
-      ></a>
-    }
-  }
   <button
     type="button"
     class="md:inline-flex"

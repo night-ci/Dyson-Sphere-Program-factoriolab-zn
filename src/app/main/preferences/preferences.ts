@@ -49,7 +49,6 @@ import { PreferencesStore } from '~/state/preferences/preferences-store';
 import { themeOptions } from '~/state/preferences/theme';
 import { RouterSync } from '~/state/router/router-sync';
 import { SettingsStore } from '~/state/settings/settings-store';
-import { languageOptions } from '~/translate/language';
 import { TranslatePipe } from '~/translate/translate-pipe';
 import { WindowClient } from '~/utils/window-client';
 
@@ -57,7 +56,7 @@ import { BackgroundLightness } from './background-lightness/background-lightness
 import { Hue } from './hue/hue';
 
 const host = cva(
-  'top-0 right-0 w-xs fixed z-6 flex h-full scrollbar-thin flex-col overflow-y-auto border-l border-gray-600 bg-ground-950 transition-transform',
+  'top-0 right-0 w-xs fixed z-6 glass-panel flex h-full scrollbar-thin flex-col overflow-y-auto border-l border-gray-700/70 transition-transform',
   {
     variants: {
       open: { false: 'translate-x-full' },
@@ -134,7 +133,6 @@ export class Preferences {
   protected readonly faTrash = faTrash;
   protected readonly faXmark = faXmark;
   protected readonly FlowSettingsDialog = FlowSettingsDialog;
-  protected readonly languageOptions = languageOptions;
   protected readonly powerUnitOptions = powerUnitOptions;
   protected readonly preferences = this.preferencesStore.state;
   protected readonly themeOptions = themeOptions;

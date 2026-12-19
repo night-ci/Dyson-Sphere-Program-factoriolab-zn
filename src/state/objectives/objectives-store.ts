@@ -692,8 +692,8 @@ export class ObjectivesStore extends RecordStore<ObjectiveState> {
             : data.itemRecord[o.targetId]?.name,
         )
         .find((n) => n != null);
-      if (name == null) this.title.setTitle('FactorioLab');
-      else this.title.setTitle(`${name} | FactorioLab`);
+      if (name == null) this.title.setTitle('戴森球计划量化计算器');
+      else this.title.setTitle(`${name} | 戴森球计划量化计算器`);
     });
   }
 

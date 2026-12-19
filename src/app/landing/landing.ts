@@ -8,7 +8,6 @@ import {
   faClockRotateLeft,
   faFileImport,
   faForward,
-  faQuestion,
 } from '@fortawesome/free-solid-svg-icons';
 import { switchMap } from 'rxjs';
 
@@ -18,7 +17,6 @@ import { FormField } from '~/components/form-field/form-field';
 import { InputNumber } from '~/components/input-number/input-number';
 import { ObjectiveForm } from '~/components/objective-form';
 import { Select } from '~/components/select/select';
-import { gameOptions } from '~/data/game';
 import { Release } from '~/data/release';
 import { ObjectivesStore } from '~/state/objectives/objectives-store';
 import { PreferencesStore } from '~/state/preferences/preferences-store';
@@ -41,7 +39,7 @@ import { TranslatePipe } from '~/translate/translate-pipe';
   ],
   templateUrl: './landing.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex h-dvh flex-col items-center justify-center gap-2' },
+  host: { class: 'landing-page' },
 })
 export class Landing {
   protected readonly router = inject(Router);
@@ -59,8 +57,6 @@ export class Landing {
   protected readonly faClockRotateLeft = faClockRotateLeft;
   protected readonly faForward = faForward;
   protected readonly faFileImport = faFileImport;
-  protected readonly faQuestion = faQuestion;
-  protected readonly gameOptions = gameOptions;
   protected readonly stateOptions = this.settingsStore.stateOptions;
 
   openPicker(): void {

@@ -1,7 +1,7 @@
 {
-  "name": "FactorioLab",
-  "short_name": "FactorioLab",
-  "description": "A feature-rich factory production calculator for Factorio and other factory games. Determine resource and machine requirements for your desired objectives.",
+  "name": "戴森球计划量化计算器",
+  "short_name": "戴森球计算器",
+  "description": "戴森球计划（Dyson Sphere Program）量化计算器：计算所需原料、设备、产线与电力，支持完整的简体中文数据。",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",

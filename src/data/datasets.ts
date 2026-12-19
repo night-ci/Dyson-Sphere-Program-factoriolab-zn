@@ -3,7 +3,7 @@ import { ModInfo } from '~/data/mod';
 import { Option } from '~/option/option';
 import { toRecord } from '~/utils/record';
 
-export const DEFAULT_MOD = '2x1';
+export const DEFAULT_MOD = 'dsp';
 
 export interface Datasets {
   mods: ModInfo[];
@@ -12,40 +12,9 @@ export interface Datasets {
 }
 
 export const datasets: Datasets = {
+  // This fork only ships the Dyson Sphere Program calculator.
   mods: [
-    { id: '2x1', name: 'Space Age', game: 'factorio' },
-    { id: '2q1', name: 'Quality', game: 'factorio' },
-    { id: '2.1', name: '2.1', game: 'factorio' },
-    { id: 'spa', name: 'Space Age 2.0', game: 'factorio' },
-    { id: '2.0', name: '2.0', game: 'factorio' },
-    { id: '1.1', name: '1.1', game: 'factorio' },
-    { id: '1.0', name: '1.0', game: 'factorio' },
-    { id: 'aai', name: 'AAI Industry', game: 'factorio' },
-    { id: 'bob', name: "Bob's Mods", game: 'factorio' },
-    { id: 'bobang', name: "Bob's & Angel's", game: 'factorio' },
-    { id: 'kr2', name: 'Krastorio 2', game: 'factorio' },
-    { id: 'kr2sxp', name: 'Krastorio 2 + SE', game: 'factorio' },
-    { id: 'kr2spo', name: 'Krastorio 2 Spaced Out', game: 'factorio' },
-    { id: 'nls', name: 'Nullius', game: 'factorio' },
-    { id: 'pys', name: 'Pyanodons', game: 'factorio' },
-    { id: 'pysalf', name: 'Pyanodons + AL', game: 'factorio' },
-    { id: 'sea', name: 'Sea Block', game: 'factorio' },
-    { id: 'sxp', name: 'Space Exploration', game: 'factorio' },
-    { id: 'boi', name: 'Belts of Iron', game: 'belts-of-iron' },
-    { id: 'coi', name: 'Captain of Industry', game: 'captain-of-industry' },
-    { id: 'dsp', name: 'Dyson Sphere Program', game: 'dyson-sphere-program' },
-    { id: 'fay', name: 'Factor Y', game: 'factor-y' },
-    { id: 'ffy', name: 'Final Factory', game: 'final-factory' },
-    { id: 'fdy', name: 'Foundry', game: 'foundry' },
-    { id: 'mds', name: 'Serpulo', game: 'mindustry' },
-    { id: 'mde', name: 'Erekir', game: 'mindustry' },
-    { id: 'mtm', name: 'MoteMancer', game: 'mote-mancer' },
-    { id: 'ows', name: 'Outworld Station', game: 'outworld-station' },
-    { id: 'sfy', name: 'Satisfactory', game: 'satisfactory' },
-    { id: 'sky', name: 'SkyFormer', game: 'skyformer' },
-    { id: 'str', name: 'StarRupture', game: 'star-rupture' },
-    { id: 'tta', name: 'Techtonica', game: 'techtonica' },
-    { id: 'cst', name: 'Custom', game: 'custom' },
+    { id: 'dsp', name: '戴森球计划', game: 'dyson-sphere-program' },
   ],
   modHashV0: [
     '1.1',

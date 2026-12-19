@@ -550,7 +550,8 @@
     "tooltip": "The settings in this panel are included in the shareable URL.",
     "wagonRank": "Preferred wagons",
     "wagonRankEmpty": "No wagons selected",
-    "wagonRankTooltip": "Select the order of preferred wagons to be used where applicable"
+    "wagonRankTooltip": "Select the order of preferred wagons to be used where applicable",
+    "base": "Base"
   },
   "steps": {
     "beaconsUndoTooltip": "Undo all beacon modifications",

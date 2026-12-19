@@ -154,7 +154,7 @@ export class SettingsStore extends Store<SettingsState> {
 
   readonly game = computed(() => {
     const mod = this.modInfo();
-    return coalesce<Game>(mod?.game, 'factorio');
+    return coalesce<Game>(mod?.game, 'dyson-sphere-program');
   });
 
   readonly modStates = computed(() => {

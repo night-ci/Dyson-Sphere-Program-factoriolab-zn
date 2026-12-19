@@ -1,105 +1,125 @@
-<div class="flex grow flex-col items-center justify-end">
-  <img
-    src="factoriolab-animate.webp"
-    alt="FactorioLab"
-    height="174"
-    width="194"
-    fetchpriority="high"
-  />
-  <div [innerHtml]="'landing.welcome' | translate"></div>
-</div>
+<div class="landing-aurora" aria-hidden="true"></div>
 
-<hr class="self-stretch border-t border-gray-600" />
+<main class="landing-container">
+  <section class="landing-hero">
+    <div class="landing-emblem">
+      <span class="landing-orbit orbit-a" aria-hidden="true"></span>
+      <span class="landing-orbit orbit-b" aria-hidden="true"></span>
+      <img
+        src="icons/icon-192x192.png"
+        alt="戴森球计划"
+        width="192"
+        height="192"
+        fetchpriority="high"
+      />
+    </div>
+    <p class="landing-kicker">DYSON SPHERE PROGRAM</p>
+    <h1 class="landing-title">戴森球计划<span>量化计算器</span></h1>
+    <p class="landing-subtitle">
+      从一铲铁矿到宇宙矩阵，精确计算你的每一座工厂。
+    </p>
+    <div class="landing-stats">
+      <div>
+        <strong>{{ data().itemIds.length }}</strong>
+        <span>物品数据</span>
+      </div>
+      <div>
+        <strong>{{ data().recipeIds.length }}</strong>
+        <span>生产配方</span>
+      </div>
+      <div>
+        <strong>中文</strong>
+        <span>全界面汉化</span>
+      </div>
+    </div>
+  </section>
 
-<main class="w-xs basis-120 gap-3 flex grow flex-col">
-  <lab-form-field label="game">
-    <lab-select
-      [options]="gameOptions"
-      [ngModel]="data().game"
-      (ngModelChange)="routerSync.setGame($event)"
-    ></lab-select>
-  </lab-form-field>
-  @if (settingsStore.modInfo()) {
-    @if (data().flags.has('mods') && settingsStore.modId(); as modId) {
-      <lab-form-field label="modSet">
-        <lab-select
-          [options]="settingsStore.modOptions()"
-          [ngModel]="modId"
-          (ngModelChange)="routerSync.setMod($event)"
-        ></lab-select>
-      </lab-form-field>
-    }
+  <section class="landing-card">
+    <header class="landing-card-header">
+      <div>
+        <h2>开始规划</h2>
+        <p>选择目标产物与产量，生成产线方案</p>
+      </div>
+      <span class="landing-badge">戴森球计划</span>
+    </header>
 
-    <div class="gap-3 flex">
-      <lab-form-field label="objectives.quantity" class="basis-1/2">
-        <lab-input-number
-          [buttons]="true"
-          [(ngModel)]="objectiveForm.value"
-        ></lab-input-number>
-      </lab-form-field>
-      <lab-form-field label="objectives.units" class="basis-1/2">
-        <lab-select
-          [(ngModel)]="objectiveForm.unit"
-          [options]="settingsStore.objectiveUnitOptions()"
-        ></lab-select>
-      </lab-form-field>
+    <div class="landing-form">
+      @if (settingsStore.modInfo()) {
+        <div class="landing-quantity">
+          <lab-form-field label="objectives.quantity" class="grow">
+            <lab-input-number
+              [buttons]="true"
+              [(ngModel)]="objectiveForm.value"
+            ></lab-input-number>
+          </lab-form-field>
+          <lab-form-field label="objectives.units" class="landing-unit">
+            <lab-select
+              [(ngModel)]="objectiveForm.unit"
+              [options]="settingsStore.objectiveUnitOptions()"
+            ></lab-select>
+          </lab-form-field>
+        </div>
+
+        <button
+          type="button"
+          labButton
+          class="landing-primary"
+          [faIcon]="objectiveForm.isRecipe() ? faBookOpen : faBoxOpen"
+          color="brand"
+          [text]="
+            objectiveForm.isRecipe()
+              ? 'picker.selectRecipe'
+              : 'picker.selectItem'
+          "
+          (click)="openPicker()"
+        ></button>
+
+        @if (stateOptions().length || routerSync.stored()) {
+          <div class="landing-divider"></div>
+        }
+
+        <div class="landing-secondary">
+          @if (stateOptions().length) {
+            <div class="landing-state-row">
+              <fa-icon [icon]="faFileImport"></fa-icon>
+              <lab-select
+                placeholder="landing.loadSavedState"
+                [options]="stateOptions()"
+                (valueChange)="setState(settingsStore.modStates()[$event])"
+              ></lab-select>
+            </div>
+          }
+
+          @if (routerSync.stored(); as storedState) {
+            <a
+              labButton
+              class="landing-secondary-button"
+              [faIcon]="faClockRotateLeft"
+              text="landing.loadLastState"
+              [routerLink]="storedState"
+              (click)="router.navigateByUrl(storedState)"
+            ></a>
+          }
+        </div>
+      }
     </div>
 
-    <button
-      type="button"
-      labButton
-      [faIcon]="objectiveForm.isRecipe() ? faBookOpen : faBoxOpen"
-      color="brand"
-      [text]="
-        objectiveForm.isRecipe() ? 'picker.selectRecipe' : 'picker.selectItem'
-      "
-      (click)="openPicker()"
-    ></button>
-
-    @if (stateOptions().length || routerSync.stored()) {
-      <hr class="my-4 border-gray-600" />
-    }
-
-    @if (stateOptions().length) {
-      <div class="flex items-center">
-        <fa-icon
-          class="size-9 flex items-center justify-center border border-r-0 border-gray-700"
-          [icon]="faFileImport"
-        ></fa-icon>
-        <lab-select
-          placeholder="landing.loadSavedState"
-          [options]="stateOptions()"
-          (valueChange)="setState(settingsStore.modStates()[$event])"
-        ></lab-select>
-      </div>
-    }
-
-    @if (routerSync.stored(); as storedState) {
-      <a
-        labButton
-        [faIcon]="faClockRotateLeft"
-        text="landing.loadLastState"
-        [routerLink]="storedState"
-        (click)="router.navigateByUrl(storedState)"
-      ></a>
-    }
-
-    <a
-      labButton
-      [faIcon]="faForward"
-      text="landing.skip"
-      routerLink="list"
-      queryParamsHandling="preserve"
-    ></a>
-    <lab-checkbox
-      label="landing.bypass"
-      [ngModel]="preferencesStore.state().bypassLanding"
-      (ngModelChange)="preferencesStore.apply({ bypassLanding: $event })"
-    ></lab-checkbox>
-  }
-
-  <div class="mb-4 gap-2 mt-auto flex justify-center">
-    {{ release.version() }}
-    <a routerLink="/editor" class="link">{{ 'header.editor' | translate }}</a>
-  </div>
+    <div class="landing-actions">
+      <a class="landing-skip" routerLink="list" queryParamsHandling="preserve">
+        <span>{{ 'landing.skip' | translate }}</span>
+        <fa-icon [icon]="faForward"></fa-icon>
+      </a>
+      <lab-checkbox
+        label="landing.bypass"
+        [ngModel]="preferencesStore.state().bypassLanding"
+        (ngModelChange)="preferencesStore.apply({ bypassLanding: $event })"
+      ></lab-checkbox>
+    </div>
+  </section>
 </main>
+
+<footer class="landing-footer">
+  <span>{{ release.version() }}</span>
+  <span class="landing-footer-dot">·</span>
+  <a routerLink="/editor" class="link">{{ 'header.editor' | translate }}</a>
+</footer>

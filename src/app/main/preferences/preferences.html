@@ -155,21 +155,6 @@
     </div>
   </div>
 
-  <lab-form-field label="preferences.language">
-    <a
-      action
-      class="link text-sm"
-      href="https://github.com/factoriolab/factoriolab?tab=readme-ov-file#contributing-language-data"
-      target="_blank"
-      >{{ 'preferences.helpTranslate' | translate }}</a
-    >
-    <lab-select
-      [options]="languageOptions"
-      [ngModel]="preferences().language"
-      (ngModelChange)="apply({ language: $event })"
-    ></lab-select>
-  </lab-form-field>
-
   <lab-form-field label="preferences.theme">
     <lab-select
       [options]="themeOptions"

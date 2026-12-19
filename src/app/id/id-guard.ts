@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router, UrlTree } from '@angular/router';
 
-import { DEFAULT_MOD } from '~/data/datasets';
+import { DEFAULT_MOD, modRecord } from '~/data/datasets';
 import { Migration } from '~/state/router/migration';
 import { RouterSync } from '~/state/router/router-sync';
 import { coalesce } from '~/utils/nullish';
@@ -27,24 +27,36 @@ export const idGuard: CanActivateFn = (route) => {
         const queryParams = params.z
           ? await routerSync.getHashParams(params)
           : params;
-        return router.createUrlTree([coalesce(modId, '1.1'), id], {
+        return router.createUrlTree([coalesce(modId, DEFAULT_MOD), id], {
           queryParams,
         });
       };
       return result();
     }
     case 'factorio':
-      return router.createUrlTree([DEFAULT_MOD]);
-    case 'final-factory':
-      return router.createUrlTree(['ffy']);
-    case 'foundry':
-      return router.createUrlTree(['fdy']);
-    case 'outworld-station':
-      return router.createUrlTree(['ows']);
+    case 'dyson-sphere-program':
     case 'satisfactory':
-      return router.createUrlTree(['sfy']);
+    case 'belts-of-iron':
+    case 'captain-of-industry':
+    case 'final-factory':
     case 'techtonica':
-      return router.createUrlTree(['tta']);
+    case 'factor-y':
+    case 'mindustry':
+    case 'mote-mancer':
+    case 'foundry':
+    case 'outworld-station':
+    case 'skyformer':
+    case 'star-rupture':
+    case 'custom':
+      return router.createUrlTree([DEFAULT_MOD]);
+  }
+
+  // Only Dyson Sphere Program is shipped in this fork. Unknown/removed mod ids
+  // (including old bookmarks for other games) fall back to the DSP calculator.
+  if (id != null && modRecord[id] == null) {
+    return router.createUrlTree([DEFAULT_MOD], {
+      queryParams: route.queryParams,
+    });
   }
 
   return true;
